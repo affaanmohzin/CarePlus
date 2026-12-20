@@ -1,0 +1,20 @@
+# CarePlus clean URLs (v23) — hide .php in the address bar
+# /admin  -> admin.php ,  /admin.php -> /admin (301, query string kept)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) Old .php addresses -> clean address (GET/HEAD only, so form
+#    POSTs to an old .php address are never turned into GETs).
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^index\.php$ ./ [R=301,L,QSA]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(admin|doctors|doctor|login|register|logout|my-appointments|doctor-dashboard|about|contact|assistant|chatbot)\.php$ $1 [R=301,L,QSA]
+
+# 2) Clean address with trailing slash -> no slash
+#    (keeps relative asset/link paths working: /admin not /admin/)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(admin|doctors|doctor|login|register|logout|my-appointments|doctor-dashboard|about|contact|assistant|chatbot)/$ $1 [R=301,L,QSA]
+
+# 3) Clean address -> real .php file (query string kept, e.g. ?view=)
+RewriteRule ^(admin|doctors|doctor|login|register|logout|my-appointments|doctor-dashboard|about|contact|assistant|chatbot)$ $1.php [L,QSA]
+</IfModule>
