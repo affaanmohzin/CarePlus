@@ -12,3 +12,8 @@ Features: doctor directory with specialty filter, doctor profiles with bookable 
 Demo logins: admin@careplus.local / admin123 · patient@careplus.local / patient123 · doctor@careplus.local / doctor123
 
 Note: doctor photos (`assets/img/*.jpg`) are binary files and are not included in this GitHub snapshot push; initials avatars are used as fallback.
+
+
+## 🎬 Guide Video
+
+Watch the AI guide video explaining the aim of this website, its main features and how to use it: `CarePlus-guide.mp4` (attached in the repository Releases / guide video file).
